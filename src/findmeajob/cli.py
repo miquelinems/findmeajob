@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-from findmeajob import __version__, paths, profile
+from findmeajob import __version__, paths, profile, tracker
 from findmeajob.resume import pdf, validate
 
 
@@ -15,9 +15,12 @@ def _parser() -> argparse.ArgumentParser:
     for name, help_text in [("setup", "create your data folder and install the skills"),
                             ("scan", "find new matching jobs"),
                             ("daily", "scan, rank with your AI, tailor resumes, update the tracker"),
-                            ("track", "show or update your tracker"),
                             ("schedule", "run the daily job every morning")]:
         sub.add_parser(name, help=help_text)
+    t = sub.add_parser("track", help="show or update your tracker")
+    t.add_argument("status", nargs="?", choices=["applied", "rejected"])
+    t.add_argument("company", nargs="?")
+    t.add_argument("--role", default="")
     r = sub.add_parser("resume", help="build a resume from a spec (JSON)")
     r.add_argument("spec")
     r.add_argument("--out", default=".")
@@ -43,7 +46,22 @@ def cmd_resume(args, data) -> int:
     return 0
 
 
-COMMANDS = {"resume": cmd_resume}
+def cmd_track(args, data) -> int:
+    path = data["dir"] / "tracker.csv"
+    if args.status:
+        if not args.company:
+            print("Which company? Example: findmeajob track applied Acme --role growth", file=sys.stderr)
+            return 2
+        n = tracker.mark(path, args.status, args.company, args.role)
+        print(f"Updated {n} row(s).")
+        return 0 if n else 1
+    for r in tracker.read(path):
+        if r["Status"] != "Rejected":
+            print(f"{r['Status'] or '-':9} {r['Company']} | {r['Role']} | follow up {r['Follow up on'] or '-'}")
+    return 0
+
+
+COMMANDS = {"resume": cmd_resume, "track": cmd_track}
 
 
 def main(argv=None) -> int:
