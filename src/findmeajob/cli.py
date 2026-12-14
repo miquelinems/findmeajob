@@ -16,8 +16,11 @@ def _parser() -> argparse.ArgumentParser:
     for name, help_text in [("setup", "create your data folder and install the skills"),
                             ("scan", "find new matching jobs"),
                             ("daily", "scan, rank with your AI, tailor resumes, update the tracker"),
-                            ("schedule", "run the daily job every morning")]:
+                           ]:
         sub.add_parser(name, help=help_text)
+    sc = sub.add_parser("schedule", help="run the daily job every morning")
+    sc.add_argument("--time", help="HH:MM, default from config.yaml")
+    sc.add_argument("--off", action="store_true", help="stop the daily run")
     t = sub.add_parser("track", help="show or update your tracker")
     t.add_argument("status", nargs="?", choices=["applied", "rejected"])
     t.add_argument("company", nargs="?")
@@ -82,7 +85,17 @@ def cmd_daily(args, data) -> int:
     return 0
 
 
-COMMANDS = {"resume": cmd_resume, "track": cmd_track, "scan": cmd_scan, "daily": cmd_daily}
+def cmd_schedule(args, data) -> int:
+    from findmeajob import schedule
+    try:
+        print(schedule.remove() if args.off else schedule.install(args.time or data["config"]["time"]))
+    except ValueError as e:
+        print(e, file=sys.stderr)
+        return 2
+    return 0
+
+
+COMMANDS = {"schedule": cmd_schedule, "resume": cmd_resume, "track": cmd_track, "scan": cmd_scan, "daily": cmd_daily}
 
 
 def main(argv=None) -> int:
