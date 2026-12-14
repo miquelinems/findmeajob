@@ -2,6 +2,7 @@
 import argparse
 import json
 import sys
+from datetime import date
 from pathlib import Path
 
 from findmeajob import __version__, paths, profile, tracker
@@ -61,7 +62,16 @@ def cmd_track(args, data) -> int:
     return 0
 
 
-COMMANDS = {"resume": cmd_resume, "track": cmd_track}
+def cmd_scan(args, data) -> int:
+    from findmeajob import scan
+    result = scan.run(data["dir"], date.today())
+    print(f"scanned {result['scanned']} jobs, {len(result['jobs'])} new matches")
+    if result["failed_sources"]:
+        print("sources that failed: " + ", ".join(result["failed_sources"]))
+    return 0
+
+
+COMMANDS = {"resume": cmd_resume, "track": cmd_track, "scan": cmd_scan}
 
 
 def main(argv=None) -> int:
