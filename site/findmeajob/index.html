@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>findmeajob 🦝 a raccoon that finds you a job</title>
-<meta name="description" content="Free, open-source job hunter. It digs through 9 job boards every night, keeps the jobs you can actually do, tailors your resume without inventing anything, and answers in your voice." />
+<meta name="description" content="Free, open-source job hunter. It digs through 8 job sources every night, keeps the jobs you can actually do, tailors your resume without inventing anything, and answers in your voice." />
 <meta property="og:title" content="findmeajob 🦝 a raccoon that digs through job boards while you sleep" />
 <meta property="og:description" content="Fresh jobs every morning, resumes that never lie, answers in your own voice. Free and open source." />
 <meta property="og:url" content="https://itsmiq.com/findmeajob" />
@@ -165,7 +165,7 @@
       <div class="bubble">3 new jobs today!</div>
       <div class="big" aria-hidden="true">🦝</div>
       <div class="stats">
-        <div class="stat"><b>9</b><span>job boards, every night</span></div>
+        <div class="stat"><b>8</b><span>job sources, every night</span></div>
         <div class="stat"><b>0</b><span>made-up resume lines</span></div>
         <div class="stat"><b>100%</b><span>your voice, not ChatGPT's</span></div>
         <div class="stat"><b>$0</b><span>MIT license, forever</span></div>
@@ -176,7 +176,7 @@
   <section id="how">
     <div class="eyebrow">01 · The daily digest</div>
     <h2>This morning's picks</h2>
-    <p class="sub">Meet Alex, a made-up growth marketer in Lisbon who wants remote work. Overnight the raccoon read 11,340 postings, kept 3, and wrote down why it threw away the rest.</p>
+    <p class="sub">Meet Alex, a made-up growth marketer in Lisbon who wants remote work. Overnight the raccoon read 11,340 postings from 8 sources, kept 3, and wrote down why it threw away the rest.</p>
     <div class="win">
       <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span>digest.md<span class="right">Mon 14 Dec · 07:47</span></div>
       <div class="pick">
@@ -304,7 +304,7 @@
     out.className = "verdict " + (problems.length ? "no" : "yes");
     out.innerHTML = problems.length
       ? "<b>REJECTED 🦝✋</b><br>" + problems.map(p => "· " + p).join("<br>")
-      : "<b>APPROVED ✓</b><br>· Backed by the fact bank. This line can go on the resume.";
+      : "<b>NO RED FLAGS ✓</b><br>· No made-up numbers or AI fluff. The real raccoon also checks every line against your facts before it prints.";
   }
   document.getElementById("check").onclick = check;
   document.querySelectorAll("[data-try]").forEach(b => b.onclick = () => { box.value = b.dataset.try; check(); });

@@ -17,8 +17,9 @@ def test_plist_text():
 
 
 def test_cron_line():
-    assert schedule.cron_line("08:47", "/venv/bin/python", Path("/home/a/data")) == \
-        "47 8 * * * FINDMEAJOB_HOME=/home/a/data /venv/bin/python -m findmeajob daily # findmeajob"
+    line = schedule.cron_line("08:47", "/venv/bin/python", Path("/home/a/data"))
+    assert line.startswith("47 8 * * * PATH=")
+    assert line.endswith(" FINDMEAJOB_HOME=/home/a/data /venv/bin/python -m findmeajob daily # findmeajob")
 
 
 @pytest.mark.parametrize("bad", ["25:00", "8:60", "noon", ""])

@@ -12,7 +12,7 @@ Free, open source, and your files never leave your computer.
 
 ## What it does
 
-- **Fresh jobs every morning.** Checks 9 sources overnight (company job boards on Ashby, Greenhouse and Lever, plus Himalayas, Workable, We Work Remotely, Remote OK and Remotive). Keeps only the ones you can actually do from where you live. "Remote" in the title isn't enough: it reads the job description, so "3 days a week in our Berlin office" gets thrown out.
+- **Fresh jobs every morning.** Checks 8 sources overnight (company job boards on Ashby, Greenhouse and Lever, plus Himalayas, Workable, We Work Remotely, Remote OK and Remotive). Keeps only the ones you can actually do from where you live. "Remote" in the title isn't enough: it reads the job description, so "3 days a week in our Berlin office" gets thrown out.
 - **A short list, with reasons.** Your AI scores each job on your real odds and writes down why it dropped the rest.
 - **A tailored resume for each pick.** Built only from your fact bank. Try to add "grew revenue 500%" when that's not in your facts and the raccoon refuses to print it.
 - **Answers in your voice.** It learns how you write from your blog, posts and videos, then answers application questions short and plain, like you would.
@@ -62,7 +62,7 @@ Every morning you get a notification and a short list in `~/findmeajob-data/late
 
 ```
 every morning
-  sources (9)  ->  filters (title, level, where you can work, age)  ->  new_jobs.json
+  sources (8)  ->  filters (title, level, where you can work, age)  ->  new_jobs.json
   your AI      ->  reads each description, scores, writes specs  ->  findmeajob resume (validator)  ->  PDFs
   findmeajob   ->  tracker.csv (To apply)  ->  latest.md  ->  notification
 ```

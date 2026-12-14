@@ -70,9 +70,19 @@ def run(data_dir, today: date, agent=None) -> dict:
         return {"status": status, "picks": list(picks), "digest_path": run_dir / "digest.md"}
 
     if not jobs:
+        if (run_dir / "digest.md").exists():  # a second run today: keep this morning's digest
+            notify("No new matching jobs since this morning.")
+            return {"status": "no_jobs", "picks": [], "digest_path": run_dir / "digest.md"}
         return finish("no_jobs", "No new matching postings today.\n" + "\n".join(_footer(jobs, failed)),
                       message="No new matching jobs today.")
 
+    picks_path = run_dir / "picks.json"
+    for stale in (picks_path, run_dir / "digest.md"):  # never reuse an earlier run's output
+        if stale.exists():
+            stale.unlink()
+
+    failed_digest = lambda why: finish("agent_failed", _unranked(jobs, why + " Tomorrow's run will retry these.", failed),
+                                       message="The AI step failed. Jobs will be retried tomorrow.")
     prompt = build_prompt(data_dir, run_dir, config)
     try:
         proc = _call_agent(agent, prompt, config, data_dir)
@@ -80,13 +90,20 @@ def run(data_dir, today: date, agent=None) -> dict:
     except FileNotFoundError:
         return finish("unranked", _unranked(jobs, f"the AI command `{agent[0]}` was not found.", failed),
                       message=f"{len(jobs)} new jobs, not ranked. See latest.md")
+    except subprocess.TimeoutExpired:
+        return failed_digest("it took longer than an hour and was stopped.")
+    except OSError as e:
+        return failed_digest(f"it couldn't start ({e}).")
 
-    picks_path = run_dir / "picks.json"
     if proc.returncode != 0 or not picks_path.exists():
-        return finish("agent_failed", _unranked(jobs, f"it stopped with an error (see runs/{today}/agent.log). Tomorrow's run will retry these.", failed),
-                      message="The AI step failed. Jobs will be retried tomorrow.")
+        return failed_digest(f"it stopped with an error (see runs/{today}/agent.log).")
+    try:
+        picks = json.loads(picks_path.read_text(encoding="utf-8"))
+        if not isinstance(picks, list) or not all(isinstance(p, dict) and {"company", "role", "url", "score"} <= set(p) for p in picks):
+            raise ValueError("each pick needs company, role, url and score")
+    except ValueError as e:
+        return failed_digest(f"its picks.json was not usable ({e}).")
 
-    picks = json.loads(picks_path.read_text(encoding="utf-8"))
     for p in picks:
         tracker.add(data_dir / "tracker.csv", Company=p["company"], Role=p["role"], **{
             "Job URL": p["url"], "Location": p.get("location", ""), "Salary": p.get("salary") or "Not stated",

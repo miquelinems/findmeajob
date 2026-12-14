@@ -42,6 +42,17 @@ def _write_once(path: Path, content: str) -> None:
         path.write_text(content, encoding="utf-8")
 
 
+def install_skills() -> None:
+    for skill in SKILLS.iterdir():
+        dest = Path.home() / ".claude" / "skills" / skill.name
+        dest.mkdir(parents=True, exist_ok=True)
+        shutil.copy(skill / "SKILL.md", dest / "SKILL.md")
+
+
+def is_set_up() -> bool:
+    return (paths.data_dir() / "profile.yaml").exists()
+
+
 def run(answers=None) -> Path:
     a = answers if answers is not None else ask()
     data_dir = paths.data_dir()
@@ -62,7 +73,7 @@ def run(answers=None) -> Path:
         "max_age_days": 45,
         "companies": STARTER_COMPANIES,
     }
-    (data_dir / "profile.yaml").write_text("# Your profile. Edit anything.\n" + yaml.safe_dump(prof, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    _write_once(data_dir / "profile.yaml", "# Your profile. Edit anything.\n" + yaml.safe_dump(prof, allow_unicode=True, sort_keys=False))
     _write_once(data_dir / "config.yaml", f"agent: [claude, -p]\ntime: \"{a.get('time') or '08:47'}\"\n")
     _write_once(data_dir / "facts.yaml", "# Filled in by the findmeajob-setup skill. Every resume line comes from here.\n"
                                          "jobs: {}\nfacts: {}\nhighlights: []\nskills: []\nversions: {}\n")
@@ -70,8 +81,5 @@ def run(answers=None) -> Path:
     if not (data_dir / "tracker.csv").exists():
         tracker.write(data_dir / "tracker.csv", [])
 
-    for skill in SKILLS.iterdir():
-        dest = Path.home() / ".claude" / "skills" / skill.name
-        dest.mkdir(parents=True, exist_ok=True)
-        shutil.copy(skill / "SKILL.md", dest / "SKILL.md")
+    install_skills()
     return data_dir

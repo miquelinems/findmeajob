@@ -16,7 +16,7 @@ def _parser() -> argparse.ArgumentParser:
     for name, help_text in [("setup", "create your data folder and install the skills"),
                             ("scan", "find new matching jobs"),
                             ("daily", "scan, rank with your AI, tailor resumes, update the tracker"),
-                           ]:
+                            ("rules", "print where the voice and no-invention rules live")]:
         sub.add_parser(name, help=help_text)
     sc = sub.add_parser("schedule", help="run the daily job every morning")
     sc.add_argument("--time", help="HH:MM, default from config.yaml")
@@ -32,7 +32,18 @@ def _parser() -> argparse.ArgumentParser:
 
 
 def cmd_resume(args, data) -> int:
-    spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
+    try:
+        spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
+    except OSError:
+        print(f"Can't read {args.spec}.")
+        return 1
+    except ValueError as e:
+        print(f"{args.spec} isn't valid JSON: {e}")
+        return 1
+    versions = (data["facts"].get("versions") or {})
+    if spec.get("base") not in versions:
+        print(f"REJECTED:\n- unknown base version: {spec.get('base')} (have: {', '.join(versions) or 'none yet, run the setup skill'})")
+        return 1
     resume = validate.merge(spec, data)
     errors = validate.check(resume, data)
     if errors:
@@ -42,6 +53,9 @@ def cmd_resume(args, data) -> int:
         out = pdf.build(spec.get("name", spec["base"]), resume, data, args.out)
     except pdf.NoChrome:
         print("Can't make a PDF: Install Google Chrome or Chromium, then try again.", file=sys.stderr)
+        return 2
+    except pdf.ChromeFailed as e:
+        print(f"Chrome couldn't make the PDF ({e}). Close any stuck Chrome windows and try again.", file=sys.stderr)
         return 2
     except pdf.TooLong as e:
         print(f"REJECTED:\n- {e.args[0]} pages, cut facts to fit {pdf.MAX_PAGES}")
@@ -88,7 +102,7 @@ def cmd_daily(args, data) -> int:
 def cmd_schedule(args, data) -> int:
     from findmeajob import schedule
     try:
-        print(schedule.remove() if args.off else schedule.install(args.time or data["config"]["time"]))
+        print(schedule.remove() if args.off else schedule.install(args.time or data["config"]["time"], data["config"]["agent"]))
     except ValueError as e:
         print(e, file=sys.stderr)
         return 2
@@ -103,9 +117,22 @@ def main(argv=None) -> int:
     if not args.command:
         _parser().print_help()
         return 0
+    if args.command == "rules":
+        print(Path(__file__).parent / "rules")
+        return 0
     if args.command == "setup":
         from findmeajob import setup_cmd
-        data_dir = setup_cmd.run(setup_cmd.ask())
+        if setup_cmd.is_set_up():
+            setup_cmd.install_skills()
+            print(f"You're already set up in {paths.data_dir()}. Skills updated.\n"
+                  "To change answers, edit profile.yaml there. To start over, move that folder away and run setup again.")
+            return 0
+        try:
+            answers = setup_cmd.ask()
+        except (KeyboardInterrupt, EOFError):
+            print("\nSetup stopped. Run findmeajob setup again whenever you're ready.", file=sys.stderr)
+            return 1
+        data_dir = setup_cmd.run(answers)
         print(f"\nDone! Your files are in {data_dir}\n\nNext: open Claude Code and say: set me up\n"
               "It will ask for your resume, your LinkedIn PDF and a few things you wrote.\n"
               "Then run: findmeajob schedule   (fresh jobs every morning)")

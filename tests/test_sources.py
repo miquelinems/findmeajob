@@ -78,14 +78,14 @@ def test_adapter_never_raises_on_junk(monkeypatch, bad):
     for fn in (lambda: ats.ashby("x"), lambda: ats.greenhouse("x"), lambda: ats.lever("x"),
                lambda: boards.himalayas("growth", "Portugal"), lambda: boards.workable("growth", "Portugal"),
                lambda: boards.remoteok(), lambda: boards.remotive(), lambda: boards.weworkremotely()):
-        assert fn() == []
+        assert not fn()
 
 
 def test_adapter_never_raises_on_network_error(monkeypatch):
     def boom(url, timeout=30):
         raise OSError("down")
     monkeypatch.setattr(base, "get_json", boom)
-    assert ats.ashby("x") == []
+    assert ats.ashby("x") is None
 
 
 def test_all_builds_one_source_per_company_and_query():

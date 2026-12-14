@@ -54,8 +54,6 @@ def workable(query, country):
 def weworkremotely():
     for cat in ("remote-sales-and-marketing-jobs", "remote-product-jobs", "remote-management-and-finance-jobs"):
         text = base.get_text(f"https://weworkremotely.com/categories/{cat}.rss")
-        if not text:
-            continue
         for it in ET.fromstring(text).iter("item"):
             company, _, title = (it.findtext("title") or "").partition(": ")
             yield base.job(company=company, title=title or company, location=it.findtext("region"), url=it.findtext("link"),
@@ -66,7 +64,7 @@ def weworkremotely():
 def remoteok():
     seen = set()
     for tag in ("marketing", "growth", "analytics"):
-        for j in (base.get_json(f"https://remoteok.com/api?tag={tag}") or [])[1:]:  # first item is the API notice
+        for j in base.get_json(f"https://remoteok.com/api?tag={tag}")[1:]:  # first item is the API notice
             if not isinstance(j, dict) or j.get("id") in seen:
                 continue
             seen.add(j.get("id"))

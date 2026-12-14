@@ -5,7 +5,7 @@ description: Use when someone pastes a job link, a job description or applicatio
 
 # findmeajob apply
 
-Help the person through one application fast, in their voice, with nothing made up. Their files are in `$FINDMEAJOB_HOME` (default `~/findmeajob-data`): `profile.yaml`, `facts.yaml`, `voice.md`, `tracker.csv`, `runs/`. Follow `rules/voice-and-facts.md` from the findmeajob package at all times.
+Help the person through one application fast, in their voice, with nothing made up. Their files are in `$FINDMEAJOB_HOME` (default `~/findmeajob-data`): `profile.yaml`, `facts.yaml`, `voice.md`, `tracker.csv`, `runs/`. Run `findmeajob rules` to get the rules folder, read `voice-and-facts.md` there, and follow it at all times.
 
 ## Steps
 

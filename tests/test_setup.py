@@ -27,7 +27,7 @@ def test_creates_a_loadable_data_folder(home):
     assert data["config"]["time"] == "07:30"
     assert (data_dir / "samples").is_dir()
     assert tracker.read(data_dir / "tracker.csv") == []
-    assert (data_dir / "tracker.csv").read_text().startswith("Company,Role")
+    assert (data_dir / "tracker.csv").read_text(encoding="utf-8-sig").startswith("Company,Role")
 
 
 def test_installs_skills(home):

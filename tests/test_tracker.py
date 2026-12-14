@@ -6,7 +6,7 @@ from findmeajob import cli, tracker
 def test_missing_file_created_with_header(tmp_path):
     path = tmp_path / "tracker.csv"
     tracker.add(path, Company="Acme", Role="Growth Lead")
-    assert path.read_text(encoding="utf-8").splitlines()[0] == ",".join(tracker.COLUMNS)
+    assert path.read_text(encoding="utf-8-sig").splitlines()[0] == ",".join(tracker.COLUMNS)
 
 
 def test_round_trip_tricky_cells(tmp_path):

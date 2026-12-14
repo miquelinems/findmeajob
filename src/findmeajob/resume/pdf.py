@@ -20,6 +20,10 @@ class TooLong(Exception):
     pass
 
 
+class ChromeFailed(Exception):
+    pass
+
+
 def find_chrome():
     for app in MAC_APPS:
         if Path(app).exists():
@@ -42,10 +46,14 @@ def build(name: str, resume: dict, data: dict, out_dir) -> Path:
     html_path.write_text(render.to_html(resume, data), encoding="utf-8")
     base.with_suffix(".txt").write_text(render.to_txt(resume, data), encoding="utf-8")
     pdf_path = base.with_suffix(".pdf")
-    subprocess.run([chrome, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
-                    f"--print-to-pdf={pdf_path}", html_path.as_uri()], check=True, capture_output=True, timeout=120)
+    try:
+        subprocess.run([chrome, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+                        f"--print-to-pdf={pdf_path}", html_path.as_uri()], check=True, capture_output=True, timeout=120)
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError) as e:
+        raise ChromeFailed(type(e).__name__) from e
     pages = len(PdfReader(str(pdf_path)).pages)
     if pages > MAX_PAGES:
+        pdf_path.unlink()  # don't leave a too-long resume where someone might send it
         raise TooLong(pages)
     return pdf_path
 

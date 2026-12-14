@@ -23,8 +23,9 @@ else
   git clone --quiet --depth 1 "$REPO" "$APP/app"
 fi
 
-python3 -m venv "$APP/venv"
+python3 -m venv "$APP/venv" || fail "Couldn't create a Python environment. On Ubuntu or Debian run: sudo apt install python3-venv"
 "$APP/venv/bin/pip" install --quiet --upgrade pip
+"$APP/venv/bin/pip" install --quiet --upgrade --force-reinstall --no-deps "$APP/app"
 "$APP/venv/bin/pip" install --quiet "$APP/app"
 ln -sf "$APP/venv/bin/findmeajob" "$BIN/findmeajob"
 
@@ -36,5 +37,9 @@ esac
 
 command -v claude >/dev/null 2>&1 || printf '\nTip: findmeajob ranks jobs with Claude Code. Get it at https://claude.com/claude-code\n'
 
-say "Installed. Now a few quick questions:"
-"$BIN/findmeajob" setup </dev/tty
+if ( : </dev/tty ) 2>/dev/null; then
+  say "Installed. Now a few quick questions:"
+  "$BIN/findmeajob" setup </dev/tty
+else
+  say "Installed. Run this to finish: findmeajob setup"
+fi

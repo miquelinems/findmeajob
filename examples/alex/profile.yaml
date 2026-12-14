@@ -17,4 +17,4 @@ deal_breakers: [onsite, hybrid, US work authorization]
 companies:
   ashby: [supabase, kit, buffer]
   greenhouse: [gitlab, wise, duolingo]
-  lever: [plaid]
+  lever: [toptal]

@@ -12,7 +12,13 @@ MAX_DESCRIPTION = 6000
 
 def _seen(data_dir: Path) -> set:
     path = data_dir / "seen.json"
-    return set(json.loads(path.read_text())) if path.exists() else set()
+    if not path.exists():
+        return set()
+    try:
+        return set(json.loads(path.read_text()))
+    except (ValueError, TypeError):
+        path.rename(path.with_name("seen.json.bak"))  # keep it for the curious, start fresh
+        return set()
 
 
 def mark_seen(data_dir, urls) -> None:
@@ -29,9 +35,10 @@ def run(data_dir, today: date) -> dict:
     def call(pair):
         name, fn = pair
         try:
-            return name, list(fn()), False
+            found = fn()
         except Exception:
-            return name, [], True
+            found = None
+        return name, list(found or []), found is None
 
     jobs, failed = [], []
     with ThreadPoolExecutor(32) as pool:

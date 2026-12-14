@@ -7,7 +7,7 @@ description: Use when someone says "set me up", wants to set up findmeajob, or w
 
 Help the person finish setting up findmeajob, one step at a time, in a friendly, plain way. Their files are in `$FINDMEAJOB_HOME` (default `~/findmeajob-data`). If `profile.yaml` is missing there, tell them to run `findmeajob setup` in a terminal first.
 
-Read `rules/voice-and-facts.md` from the installed findmeajob package (run `python3 -c "import findmeajob, pathlib; print(pathlib.Path(findmeajob.__file__).parent / 'rules')"` to find it) and follow it the whole time.
+Run `findmeajob rules` to get the rules folder, read `voice-and-facts.md` there, and follow it the whole time.
 
 ## Steps (one at a time, wait for them each time)
 
