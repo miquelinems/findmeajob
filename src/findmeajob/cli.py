@@ -103,6 +103,13 @@ def main(argv=None) -> int:
     if not args.command:
         _parser().print_help()
         return 0
+    if args.command == "setup":
+        from findmeajob import setup_cmd
+        data_dir = setup_cmd.run(setup_cmd.ask())
+        print(f"\nDone! Your files are in {data_dir}\n\nNext: open Claude Code and say: set me up\n"
+              "It will ask for your resume, your LinkedIn PDF and a few things you wrote.\n"
+              "Then run: findmeajob schedule   (fresh jobs every morning)")
+        return 0
     try:
         data = profile.load(paths.data_dir())
     except profile.NotSetUp:
