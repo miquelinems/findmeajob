@@ -259,7 +259,7 @@ Job (dict): `company, title, location, salary, posted (YYYY-MM-DD or ""), url, w
 - `install.sh`: checks `python3` ≥ 3.9 and git; clones to `~/.findmeajob/app` (or pulls), creates venv `~/.findmeajob/venv`, `pip install` the app, symlinks `~/.local/bin/findmeajob`, warns if `~/.local/bin` not on PATH, runs `findmeajob setup`.
 - `privacy_check.py`: exits 1 if any tracked file contains a blocklisted string from env `FINDMEAJOB_PRIVATE` (comma list, kept out of the repo), any email not ending in `example.com`, or U+2014.
 
-- [ ] **Step 1: Write failing test** `test_repo_is_clean`: runs `privacy_check.py` on the repo with the owner's private words (built by string joining in the test so they never appear literally) → exit 0; on a temp file containing a non-example.com email → exit 1.
+- [ ] **Step 1: Write failing test** `test_repo_is_clean`: runs `privacy_check.py` on the repo with the owner's private words (city, email name, company names; built by string joining in the test so they never appear literally) → exit 0; on a temp file containing a non-example.com email → exit 1.
 - [ ] **Step 2: Run**: FAIL. **Step 3: Implement**; README for non-developers: raccoon header, what it does, 3-step install, privacy promise, how to stop it, link to demo page, credit Remote OK, MIT. **Step 4: Run full suite** `pytest -q`: all PASS. `bash -n install.sh`: no output.
 - [ ] **Step 5: End-to-end check** in a temp `FINDMEAJOB_HOME` with Alex copied in: `findmeajob scan` prints `scanned N jobs, M new matches`; `findmeajob resume` on a spec prints `OK`. Record output in the commit message.
 - [ ] **Step 6: Commit** `docs: install script, README, privacy check`.

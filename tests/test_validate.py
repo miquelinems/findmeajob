@@ -56,7 +56,7 @@ def test_banned_word(data):
 
 
 def test_em_dash(data):
-    assert "em dash" in errors(data, headline="Growth — Lifecycle")
+    assert "em dash" in errors(data, headline="Growth \u2014 Lifecycle")
 
 
 def test_headline_too_long(data):
@@ -71,5 +71,5 @@ def test_contact_location_line_can_change(data):
 
 def test_contact_other_lines_cannot_change(data):
     contact = list(data["profile"]["contact"])
-    contact[0] = "ceo@bigcorp.com"
+    contact[0] = "ceo@example.com"
     assert "contact may only change the location line" in errors(data, contact=contact)

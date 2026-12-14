@@ -35,7 +35,7 @@ def test_installs_skills(home):
     for name in ("findmeajob-setup", "findmeajob-apply"):
         text = (home / ".claude" / "skills" / name / "SKILL.md").read_text()
         assert text.startswith("---\nname: " + name)
-        assert "—" not in text
+        assert "\u2014" not in text
         assert "Miqueline" not in text
 
 

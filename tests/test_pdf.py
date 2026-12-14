@@ -18,7 +18,7 @@ def test_pdf_golden(tmp_path):
     assert len(reader.pages) <= 2
     text = " ".join(" ".join(p.extract_text() for p in reader.pages).split())
     assert text.startswith("Alex Rivera")
-    assert "—" not in text
+    assert "\u2014" not in text
 
 
 def test_cli_rejects_lie(alex_home, tmp_path, capsys):

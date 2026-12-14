@@ -46,7 +46,7 @@ def check(resume: dict, data: dict) -> list:
 
     dump = json.dumps(resume, ensure_ascii=False).lower()
     errors += [f"banned word: {w}" for w in BANNED if w in dump]
-    if "—" in dump:
+    if "\u2014" in dump:
         errors.append("em dash found")
     if len(resume["headline"]) > 70:
         errors.append("headline too long (max 70 characters)")

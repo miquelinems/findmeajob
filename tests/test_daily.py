@@ -78,7 +78,7 @@ def test_prompt_has_paths_and_rules(alex_home):
     prompt = daily.build_prompt(alex_home, alex_home / "runs" / "x")
     assert f"RUN_DIR={alex_home / 'runs' / 'x'}" in prompt
     assert "Work From Anywhere" in prompt
-    assert "{RUN_DIR}" not in prompt and "—" not in prompt
+    assert "{RUN_DIR}" not in prompt and "\u2014" not in prompt
 
 
 def test_cli_daily_prints_status(scanned, capsys):
