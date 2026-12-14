@@ -269,6 +269,6 @@ Job (dict): `company, title, location, salary, posted (YYYY-MM-DD or ""), url, w
 **Files:** Create `site/findmeajob/index.html` (from `lite/demo-mockup/index.html`), `site/findmeajob/install.sh` (copy of `install.sh`); then copy both into `~/dev/itsmiq/findmeajob/` and add a `/findmeajob` page entry in `~/dev/itsmiq/build-pages.js` following its existing page objects. Do NOT commit or push in `~/dev/itsmiq`.
 
 - [ ] **Step 1:** Remove the MOCKUP badge; point GitHub links to `https://github.com/<owner>/findmeajob` with `<owner>` left as `REPLACE_OWNER` until Miqueline creates the repo; install command `curl -fsSL https://itsmiq.com/findmeajob/install.sh | sh`; add a "Remote OK" credit only if Remote OK jobs appear (they don't in the sample, so none).
-- [ ] **Step 2:** Verify: `grep -c $'—'` is 0; page renders at 375px width with no horizontal scroll (check in a browser preview); the lie box rejects `Grew revenue 500%` and approves `Lifted activation by 12% with an onboarding test.`
+- [ ] **Step 2:** Verify: `grep -c $(printf "\\342\\200\\224")` is 0; page renders at 375px width with no horizontal scroll (check in a browser preview); the lie box rejects `Grew revenue 500%` and approves `Lifted activation by 12% with an onboarding test.`
 - [ ] **Step 3:** Serve `~/dev/itsmiq` on a free local port, give Miqueline the URL, wait for approval. Publishing (her `git push` deploys) and creating the public GitHub repo are hers to approve.
 - [ ] **Step 4: Commit** (findmeajob repo only) `feat: demo page`.
