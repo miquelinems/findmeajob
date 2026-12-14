@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "findmeajob"
+version = "0.1.0"
+description = "A raccoon that digs through job boards every night, then writes and tailors your applications in your own voice."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+dependencies = ["PyYAML>=6", "pypdf>=4"]
+
+[project.scripts]
+findmeajob = "findmeajob.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+findmeajob = ["rules/*.md", "skills/*/SKILL.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

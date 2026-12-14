@@ -1,0 +1,4 @@
+# Which AI runs the nightly ranking, and when.
+agent: [claude, -p]
+time: "08:47"
+min_score: 6

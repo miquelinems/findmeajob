@@ -1,0 +1,53 @@
+# Every resume line comes from here. If it's not in this file, findmeajob won't print it.
+jobs:
+  acme: {title: "Growth Marketing Manager", company: "Acme Budget", dates: "2021 – Present"}
+  pixel: {title: "Lifecycle Marketing Specialist", company: "Pixel Travel", dates: "2018 – 2021"}
+  agency: {title: "Performance Marketing Analyst", company: "Northlight Agency", dates: "2015 – 2018"}
+
+facts:
+  acme_newsletter: {job: acme, text: "Grew the newsletter from 0 to 40k subscribers in 18 months."}
+  acme_onboarding: {job: acme, text: "Ran an onboarding test that lifted activation by 12%."}
+  acme_paid: {job: acme, text: "Managed a €300k yearly paid social budget across Meta and TikTok."}
+  acme_referral: {job: acme, text: "Launched a referral program that brought 8% of new users."}
+  acme_dash: {job: acme, text: "Built the growth dashboard in Metabase that the whole team checks every Monday."}
+  pixel_lifecycle: {job: pixel, text: "Rebuilt the welcome email series in Customer.io and cut unsubscribes in half."}
+  pixel_segments: {job: pixel, text: "Split users into 5 segments by travel habits so every email matched a real trip."}
+  pixel_tests: {job: pixel, text: "Ran weekly A/B tests on subject lines and kept a shared log of what worked."}
+  agency_sql: {job: agency, text: "Wrote the SQL behind client reports for 12 brands."}
+  agency_ga4: {job: agency, text: "Set up GA4 and conversion tracking for new clients."}
+
+highlights:
+  - "0 to 40k newsletter subscribers in 18 months"
+  - "+12% activation from one onboarding test"
+  - "€300k yearly paid social budget"
+  - "8% of new users from referrals"
+
+skills: [SQL, GA4, Metabase, Customer.io, Meta Ads, TikTok Ads, A/B tests, lifecycle email, segmentation, referrals, onboarding, paid social]
+
+education: "BA Communication, Universidade de Lisboa, 2014."
+languages: "Portuguese (native), English (fluent), Spanish (conversational)"
+
+versions:
+  growth:
+    headline: "Growth Marketing Manager | Lifecycle & Paid Social"
+    summary: "Growth marketer who likes the boring middle of the funnel. At Acme Budget I grew the newsletter from 0 to 40k subscribers in 18 months and ran the onboarding test that lifted activation by 12%. Before that, lifecycle email at Pixel Travel and SQL reports at an agency."
+    highlights: ["0 to 40k newsletter subscribers in 18 months", "+12% activation from one onboarding test", "€300k yearly paid social budget", "8% of new users from referrals"]
+    jobs:
+      - [acme, [acme_newsletter, acme_onboarding, acme_paid, acme_referral, acme_dash]]
+      - [pixel, [pixel_lifecycle, pixel_segments, pixel_tests]]
+      - [agency, [agency_sql, agency_ga4]]
+    skills:
+      - [Growth, "onboarding, referrals, paid social, lifecycle email"]
+      - [Data, "SQL, GA4, Metabase, A/B tests"]
+      - [Tools, "Customer.io, Meta Ads, TikTok Ads"]
+  analytics:
+    headline: "Marketing Analytics Manager | SQL, Testing & Dashboards"
+    summary: "I set up the tracking, write the SQL and run the tests, then tell the team what to do next. Built the growth dashboard at Acme Budget that everyone checks on Mondays, and wrote the SQL behind reports for 12 brands at an agency."
+    highlights: ["+12% activation from one onboarding test", "0 to 40k newsletter subscribers in 18 months", "€300k yearly paid social budget"]
+    jobs:
+      - [acme, [acme_dash, acme_onboarding, acme_paid, acme_newsletter]]
+      - [pixel, [pixel_tests, pixel_segments, pixel_lifecycle]]
+      - [agency, [agency_sql, agency_ga4]]
+    skills:
+      - [Data, "SQL, GA4, Metabase, A/B tests, segmentation"]
+      - [Marketing, "paid social, lifecycle email, onboarding"]

@@ -1,0 +1,20 @@
+# Alex Rivera is a made-up person. Use this as a template for your own profile.
+name: Alex Rivera
+contact:
+  - alex.rivera@example.com
+  - linkedin.com/in/alex-rivera-example
+  - Lisbon, Portugal (remote, UTC+0)
+location_line: 2            # which contact line a resume may change (for a planned move)
+lives_in: Lisbon, Portugal
+languages: [Portuguese (native), English (fluent), Spanish (conversational)]
+target_roles: [growth, lifecycle, crm, marketing analytics, retention]
+seniority: [senior, lead, head, manager, director, principal]
+bad_titles: [intern, junior, associate, sdr, bdr, recruiter, engineer, designer]
+location_ok: [portugal, europe, emea, "\\beu\\b", worldwide, anywhere, global, "^remote$"]
+search_country: Portugal
+max_age_days: 45
+deal_breakers: [onsite, hybrid, US work authorization]
+companies:
+  ashby: [supabase, kit, buffer]
+  greenhouse: [gitlab, wise, duolingo]
+  lever: [plaid]
