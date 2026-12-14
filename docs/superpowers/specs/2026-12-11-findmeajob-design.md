@@ -6,7 +6,7 @@ Date: 2026-12-11. Author: Miqueline Silveira (with Claude).
 
 findmeajob is a free, open-source job search assistant. A raccoon digs through job boards every night and brings back the jobs worth your time. When you apply, it writes your answers in your own voice and tailors your resume without inventing anything.
 
-It generalizes a private setup Miqueline built for her own search (`~/my-career`), which already works: a daily scan of 9 sources, Claude ranking and filtering by real work location, a resume builder that refuses invented claims, a tracker, and an `apply` skill that drafts answers in her voice.
+It generalizes a private setup Miqueline built for her own search, which already works. Its heart is one folder (here called `~/my-career`) holding everything the AI needs to know about her: facts, voice samples, resumes, the tracker and the answers she approved. Because the AI reads that folder every time, it never starts from zero and never has to guess. On top of it: a daily scan of 9 sources, Claude ranking and filtering by real work location, a resume builder that refuses invented claims, a tracker, and an `apply` skill that drafts answers in her voice.
 
 Why it exists, two goals with equal weight:
 1. **Portfolio.** Proof that Miqueline builds and ships marketing engineering work (APIs, scraping, LLM pipelines, validation, automation). It must be demo-ready soon, because she is job hunting now.

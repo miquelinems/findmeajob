@@ -45,6 +45,26 @@ findmeajob schedule
 
 Every morning you get a notification and a short list in `~/findmeajob-data/latest.md`, each pick with a tailored resume. When you apply, paste the job or the form questions into Claude Code and it helps in your voice.
 
+## Your career folder (why it matters)
+
+Every time you open a new chat, an AI forgets who you are. So it guesses, and guessing is where made-up numbers and generic answers come from.
+
+findmeajob fixes that with one folder the AI reads every single time, `~/findmeajob-data`:
+
+```
+findmeajob-data/
+├─ profile.yaml    where you live, where you can work, roles you want, deal-breakers
+├─ facts.yaml      every true thing about your work, one claim per line, with real numbers
+├─ voice.md        how you write, plus answers you rewrote in your own words
+├─ samples/        your blog posts, captions, transcripts (raw material for your voice)
+├─ tracker.csv     every job, its status and the answers you gave
+└─ runs/           each morning's picks, specs and tailored resumes
+```
+
+A real example of the difference. Ask a chatbot with no folder "why do you want to work at Ledgerly?" and you get "I'm passionate about fintech and excited to leverage my experience." Ask with the folder and it finds that you use Ledgerly to split rent, copies the short way you write, and only uses numbers from `facts.yaml`. Same AI, very different answer.
+
+Keep the folder up to date (new wins go in `facts.yaml`, answers you liked go in `voice.md`) and every answer after that gets better. It also works on its own: any AI you paste these files into gets the same context.
+
 ## Everyday commands
 
 | Command | What it does |
