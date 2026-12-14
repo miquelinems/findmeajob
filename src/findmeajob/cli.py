@@ -71,7 +71,18 @@ def cmd_scan(args, data) -> int:
     return 0
 
 
-COMMANDS = {"resume": cmd_resume, "track": cmd_track, "scan": cmd_scan}
+def cmd_daily(args, data) -> int:
+    from findmeajob import daily
+    result = daily.run(data["dir"], date.today())
+    messages = {"no_jobs": "No new matching jobs today.",
+                "ranked": f"{len(result['picks'])} new jobs to apply to. Open {data['dir'] / 'latest.md'}",
+                "unranked": "New jobs found, but your AI didn't rank them. See latest.md",
+                "agent_failed": "The AI step failed. These jobs will be retried tomorrow. See latest.md"}
+    print(messages[result["status"]])
+    return 0
+
+
+COMMANDS = {"resume": cmd_resume, "track": cmd_track, "scan": cmd_scan, "daily": cmd_daily}
 
 
 def main(argv=None) -> int:
