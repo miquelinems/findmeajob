@@ -3,7 +3,7 @@
 # Usage: curl -fsSL https://itsmiq.com/findmeajob/install.sh | sh
 set -e
 
-REPO="${FINDMEAJOB_REPO:-https://github.com/REPLACE_OWNER/findmeajob.git}"
+REPO="${FINDMEAJOB_REPO:-https://github.com/miquelinems/findmeajob.git}"
 APP="$HOME/.findmeajob"
 BIN="$HOME/.local/bin"
 
